@@ -1,0 +1,11 @@
+  Система генерирует отчёты с гибкой структурой, поддерживает экспорт в разные форматы, добавление элементов оформления и кэширование результатов.
+
+  Паттерны:
+
+
+ Template Method - Базовый алгоритм генерации:  prepareData() → format() → export() → notify()
+ Strategy - Форматы экспорта:  PdfExportStrategy ,  ExcelExportStrategy ,  HtmlExportStrategy
+ Composite - Иерархия элементов отчёта:  Report → Section → Table/Chart/Text
+ Decorator - Добавление оформления:  HeaderDecorator ,  WatermarkDecorator ,  PaginationDecorator
+
+ Использовать  Proxy  для ленивой загрузки больших данных в отчёт.
